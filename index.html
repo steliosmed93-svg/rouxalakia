@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ρουχαλάκια</title>
+<meta name="description" content="Ρουχαλάκια: μεταχειρισμένα επώνυμα παιδικά ρούχα και βρεφικά είδη, ελεγμένα και σαν καινούργια. Αποστολή σε όλη την Ελλάδα.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf5; --card:#ffffff; --ink:#2f2a3a; --muted:#6f6880;
+  --pink:#f4a7b9; --pink-soft:#fde3ea; --mint:#a8dcc8; --mint-soft:#e2f5ee;
+  --sun:#ffd88a; --sun-soft:#fff1d1; --accent:#d9577a; --line:#efe6ee;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1e1b24; --card:#29252f; --ink:#f5eff6; --muted:#b9b0c4;
+    --pink-soft:#3d2a33; --mint-soft:#233630; --sun-soft:#3a3222; --accent:#f08aa5; --line:#3a3442;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1e1b24; --card:#29252f; --ink:#f5eff6; --muted:#b9b0c4;
+  --pink-soft:#3d2a33; --mint-soft:#233630; --sun-soft:#3a3222; --accent:#f08aa5; --line:#3a3442;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,.logo{font-family:Comfortaa,Manrope,sans-serif;line-height:1.25;margin:0 0 .5em}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{font-size:1.5rem;font-weight:700;color:var(--accent);text-decoration:none;margin:0}
+.logo span{font-size:1.2rem}
+nav.links{display:flex;gap:18px;flex-wrap:wrap}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav.links a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero{padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem)}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.bubble{background:var(--pink-soft);border-radius:40% 60% 55% 45%/50% 45% 55% 50%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(4rem,14vw,9rem);position:relative}
+.bubble small{position:absolute;font-size:2.4rem}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600}
+section{padding:56px 0}
+section.tint{background:var(--mint-soft)}
+section.tint2{background:var(--sun-soft)}
+.center{text-align:center}
+.sub{color:var(--muted);max-width:40em;margin:0 auto 32px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card .ico{font-size:2.4rem;line-height:1;margin-bottom:10px}
+.card h3{font-size:1.15rem}
+.card p{margin:0;color:var(--muted)}
+.cat{text-align:center;text-decoration:none;color:var(--ink);transition:transform .15s}
+.cat:hover{transform:translateY(-4px)}
+.cat .ico{font-size:3rem}
+.soon{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:800;color:var(--accent);background:var(--pink-soft);padding:3px 10px;border-radius:999px}
+.step{position:relative;padding-top:34px}
+.step .n{position:absolute;top:-18px;left:24px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
+.big{font-family:Comfortaa,sans-serif;font-size:2.6rem;font-weight:700;color:var(--accent);margin:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);margin:.6em 0 0}
+form{display:grid;gap:12px;max-width:560px;margin:0 auto}
+input,textarea,select{font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .hero-grid,.split{grid-template-columns:1fr}
+  .bubble{max-width:280px;margin:0 auto}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+  .g5{grid-template-columns:1fr 1fr}
+  nav.links{display:none}
+}
+@media (max-width:520px){
+  .g3,.g4{grid-template-columns:1fr}
+  #poulise .g5{grid-template-columns:1fr}
+  .card{min-width:0;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Ρουχαλάκια <span>🧸</span></a>
+    <nav class="links">
+      <a href="#katastima">Κατάστημα</a>
+      <a href="#poulise">Πούλησε τα δικά σου</a>
+      <a href="#giati">Γιατί εμάς</a>
+      <a href="#erotiseis">Ερωτήσεις</a>
+      <a href="#epikoinonia">Επικοινωνία</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Επώνυμα παιδικά ρούχα, σαν καινούργια, στη μισή τιμή.</h1>
+      <p class="lead">Τα παιδιά μεγαλώνουν γρήγορα. Τα ρούχα τους μένουν σαν καινούργια. Εμείς τα ελέγχουμε ένα ένα και τα στέλνουμε σε όλη την Ελλάδα.</p>
+      <div class="cta">
+        <a class="btn" href="#katastima">Δες τα προϊόντα</a>
+        <a class="btn alt" href="#poulise">Πούλησε τα δικά σου</a>
+      </div>
+      <div class="badges">
+        <span class="badge">✔ Ελεγμένα ένα ένα</span>
+        <span class="badge">🚚 Αποστολή σε 1–2 μέρες</span>
+        <span class="badge">♻️ Καλό για τον πλανήτη</span>
+      </div>
+    </div>
+    <div class="bubble" aria-hidden="true">👕<small style="top:12%;left:10%">🧦</small><small style="bottom:14%;right:12%">👶</small><small style="top:16%;right:14%">⭐</small></div>
+  </div>
+</section>
+
+<section id="katastima" class="tint">
+  <div class="wrap center">
+    <h2>Τι θα βρεις</h2>
+    <p class="sub">Το κατάστημα ανοίγει σύντομα. Γράψου στη λίστα και θα σου στείλουμε πρώτη εσένα τα νέα κομμάτια.</p>
+    <div class="grid g5">
+      <a class="card cat" href="#epikoinonia"><div class="ico">🍼</div><h3>Μωρό 0–2</h3><span class="soon">Σύντομα</span></a>
+      <a class="card cat" href="#epikoinonia"><div class="ico">👗</div><h3>Κορίτσι 2–12</h3><span class="soon">Σύντομα</span></a>
+      <a class="card cat" href="#epikoinonia"><div class="ico">👖</div><h3>Αγόρι 2–12</h3><span class="soon">Σύντομα</span></a>
+      <a class="card cat" href="#epikoinonia"><div class="ico">🛒</div><h3>Καρότσια & καθισματάκια</h3><span class="soon">Σύντομα</span></a>
+      <a class="card cat" href="#epikoinonia"><div class="ico">🎁</div><h3>Έτοιμα σετ εποχής</h3><span class="soon">Σύντομα</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="poulise">
+  <div class="wrap center">
+    <h2>Έχεις ρούχα που δεν χωράνε πια;</h2>
+    <p class="sub">Μην τα αφήνεις στη ντουλάπα. Στείλ' τα σε εμάς. Εμείς κάνουμε όλη τη δουλειά και εσύ παίρνεις χρήματα.</p>
+    <div class="grid g5" style="margin-top:40px;text-align:left">
+      <div class="card step"><div class="n">1</div><div class="ico">🛍️</div><h3>Γέμισε μια σακούλα</h3><p>Ο courier την παίρνει από το σπίτι σου.</p></div>
+      <div class="card step"><div class="n">2</div><div class="ico">🔍</div><h3>Ελέγχουμε</h3><p>Κρατάμε ό,τι είναι καθαρό, σωστό και επώνυμο.</p></div>
+      <div class="card step"><div class="n">3</div><div class="ico">📸</div><h3>Φωτογραφίζουμε</h3><p>Ωραίες φωτογραφίες, σωστή τιμή, και ανεβαίνει online.</p></div>
+      <div class="card step"><div class="n">4</div><div class="ico">📦</div><h3>Πουλάμε</h3><p>Το στέλνουμε στον νέο του μικρό ιδιοκτήτη.</p></div>
+      <div class="card step"><div class="n">5</div><div class="ico">💶</div><h3>Πληρώνεσαι</h3><p>Το μερίδιό σου πάει κατευθείαν στον λογαριασμό σου.</p></div>
+    </div>
+    <div class="split" style="margin-top:36px">
+      <div class="card"><p class="big">50%</p><h3>για τα ρούχα</h3><p>Από κάθε πώληση, τα μισά είναι δικά σου.</p></div>
+      <div class="card"><p class="big">70%</p><h3>για καρότσια & καθισματάκια</h3><p>Για τα μεγάλα είδη, κρατάς τα περισσότερα.</p></div>
+    </div>
+    <div class="cta" style="justify-content:center"><a class="btn" href="#epikoinonia">Θέλω να στείλω ρούχα</a></div>
+  </div>
+</section>
+
+<section id="giati" class="tint2">
+  <div class="wrap center">
+    <h2>Γιατί Ρουχαλάκια;</h2>
+    <p class="sub">Όχι σαν τις αγγελίες. Εδώ ξέρεις τι παίρνεις.</p>
+    <div class="grid g4" style="text-align:left">
+      <div class="card"><div class="ico">✅</div><h3>Ελεγμένα</h3><p>Κάθε κομμάτι το κοιτάμε με το χέρι. Χωρίς λεκέδες, χωρίς τρύπες.</p></div>
+      <div class="card"><div class="ico">🏷️</div><h3>Μόνο επώνυμα</h3><p>Ποιοτικά ρούχα που αντέχουν και δεύτερο παιδί.</p></div>
+      <div class="card"><div class="ico">⏱️</div><h3>Χωρίς κόπο</h3><p>Δεν χρειάζεται να ανεβάζεις αγγελίες και να απαντάς σε μηνύματα.</p></div>
+      <div class="card"><div class="ico">🌱</div><h3>Λιγότερα σκουπίδια</h3><p>Ένα ρούχο που ξαναφοριέται είναι ένα ρούχο λιγότερο στα σκουπίδια.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="erotiseis">
+  <div class="wrap" style="max-width:760px">
+    <h2 class="center">Συχνές ερωτήσεις</h2>
+    <details><summary>Πόσο καιρό παίρνει να πουληθούν τα ρούχα μου;</summary><p>Συνήθως λίγες εβδομάδες. Σε ενημερώνουμε για κάθε πώληση.</p></details>
+    <details><summary>Τι γίνεται με όσα δεν δεχτείτε;</summary><p>Σου τα επιστρέφουμε ή, αν θέλεις, τα δίνουμε για φιλανθρωπία.</p></details>
+    <details><summary>Πόσο κάνει η αποστολή;</summary><p>Στέλνουμε σε όλη την Ελλάδα σε 1 με 2 εργάσιμες. Το κόστος φαίνεται στο καλάθι πριν πληρώσεις.</p></details>
+    <details><summary>Μπορώ να επιστρέψω κάτι;</summary><p>Ναι, μέσα σε 14 μέρες, αν το προϊόν δεν είναι όπως στη φωτογραφία.</p></details>
+    <details><summary>Τα ρούχα είναι καθαρά;</summary><p>Ναι. Δεχόμαστε μόνο πλυμένα ρούχα και τα ελέγχουμε ένα ένα πριν τα ανεβάσουμε.</p></details>
+  </div>
+</section>
+
+<section id="epikoinonia" class="tint">
+  <div class="wrap center">
+    <h2>Μίλα μαζί μας</h2>
+    <p class="sub">Θέλεις να στείλεις ρούχα ή να μάθεις πρώτη τα νέα; Γράψε μας.</p>
+    <form id="contact">
+      <input name="name" placeholder="Το όνομά σου" required>
+      <input name="email" type="email" placeholder="Το email σου" required>
+      <select name="topic">
+        <option>Θέλω να στείλω ρούχα / είδη</option>
+        <option>Θέλω να μάθω πρώτη τα νέα κομμάτια</option>
+        <option>Άλλη ερώτηση</option>
+      </select>
+      <textarea name="msg" rows="4" placeholder="Το μήνυμά σου"></textarea>
+      <button class="btn" type="submit">Αποστολή</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Ρουχαλάκια · Μεταχειρισμένα επώνυμα παιδικά, σε όλη την Ελλάδα</span>
+    <span>Instagram: @rouxalakia</span>
+  </div>
+</footer>
+
+<script>
+// Η φόρμα ανοίγει το email του επισκέπτη, έτοιμο προς αποστολή.
+const SHOP_EMAIL = "steliosmed93@gmail.com";
+document.getElementById('contact').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = `Όνομα: ${f.get('name')}\nEmail: ${f.get('email')}\n\n${f.get('msg')}`;
+  location.href = `mailto:${SHOP_EMAIL}?subject=${encodeURIComponent('Ρουχαλάκια: ' + f.get('topic'))}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
