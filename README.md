@@ -8,4 +8,4 @@
 - `app.js`: η σύνδεση με το Firebase (βάλε τα στοιχεία στο `FIREBASE_CONFIG`)
 - `firestore.rules`: οι κανόνες ασφαλείας για το Firebase
 
-Όσο το `FIREBASE_CONFIG` είναι `null`, οι λογαριασμοί δείχνουν μόνο δείγμα.
+Οι λογαριασμοί δουλεύουν με το Firebase project «rouxalakia». Το δείγμα φαίνεται με `logariasmos.html?deigma=poulitis` ή `?deigma=agorastis`.

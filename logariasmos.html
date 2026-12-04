@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ο λογαριασμός μου · Ρουχαλάκια</title>
-<meta name="description" content="Ρουχαλάκια: μεταχειρισμένα επώνυμα παιδικά ρούχα και βρεφικά είδη, ελεγμένα ένα ένα. Αποστολή σε όλη την Ελλάδα.">
+<meta name="description" content="Ρουχαλάκια: μεταχειρισμένα παιδικά ρούχα και βρεφικά είδη σε καλή κατάσταση, ελεγμένα ένα ένα. Αποστολή σε όλη την Ελλάδα.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,600;7..72,700&family=Mynerve&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@
         </div>
         <div>
           <h3>Πριν στείλεις</h3>
-          <p style="color:var(--soft)">Μόνο πλυμένα ρούχα, χωρίς λεκέδες και τρύπες. Τα καρότσια καθαρά και με όλα τους τα κομμάτια. Γράψε σε ένα χαρτάκι μέσα στη σακούλα το όνομά σου.</p>
+          <p style="color:var(--soft)">Ρούχα σε καλή κατάσταση: πλυμένα, χωρίς λεκέδες και τρύπες. Καρότσια και καθισματάκια χωρίς σπασμένα κομμάτια, <b>μόνο με το κουτί και τις οδηγίες τους</b>. Για καθισματάκια αυτοκινήτου: μόνο i-Size (R129), χωρίς ατύχημα. Γράψε σε ένα χαρτάκι μέσα στη σακούλα το όνομά σου. <a href="index.html#ti-dexomaste">Όλοι οι κανόνες</a>.</p>
         </div>
       </div>
     </div>
@@ -102,17 +102,17 @@ const fmt = (d) => new Date(d && d.toDate ? d.toDate() : d).toLocaleDateString("
 const SAMPLE = {
   name: "Μαρία",
   items: [
-    { id: "1", title: "Φόρμα Petit Bateau, 12 μηνών", price: 18, share: 0.5, listedAt: ago(12), status: "listed" },
-    { id: "2", title: "Μπουφάν Zara Kids, 3 ετών", price: 22, share: 0.5, listedAt: ago(40), status: "sold" },
-    { id: "3", title: "Καρότσι Bugaboo Bee 6", price: 320, share: 0.7, listedAt: ago(25), status: "sold" },
-    { id: "4", title: "Φόρεμα Mayoral, 4 ετών", price: 16, share: 0.5, listedAt: ago(70), status: "listed" },
-    { id: "5", title: "Σετ 5 κορμάκια H&M, 6 μηνών", price: 14, share: 0.5, listedAt: ago(110), status: "listed" },
-    { id: "6", title: "Παπούτσια Geox, νο. 24", price: 15, share: 0.5, listedAt: ago(190), status: "listed" },
-    { id: "7", title: "Πιτζάμα Name It, 2 ετών", price: 9, share: 0.5, listedAt: ago(2), status: "checking" },
+    { id: "1", title: "Φόρμα βελουτέ, 12 μηνών", price: 18, share: 0.5, listedAt: ago(12), status: "listed" },
+    { id: "2", title: "Μπουφάν χειμωνιάτικο, 3 ετών", price: 22, share: 0.5, listedAt: ago(40), status: "sold" },
+    { id: "3", title: "Καρότσι πόλης, με κουτί και οδηγίες", price: 180, share: 0.7, listedAt: ago(25), status: "sold" },
+    { id: "4", title: "Φόρεμα βαμβακερό, 4 ετών", price: 16, share: 0.5, listedAt: ago(70), status: "listed" },
+    { id: "5", title: "Σετ 5 κορμάκια, 6 μηνών", price: 14, share: 0.5, listedAt: ago(110), status: "listed" },
+    { id: "6", title: "Παπούτσια δερμάτινα, νο. 24", price: 15, share: 0.5, listedAt: ago(190), status: "listed" },
+    { id: "7", title: "Πιτζάμα, 2 ετών", price: 9, share: 0.5, listedAt: ago(2), status: "checking" },
   ],
   orders: [
     { date: ago(9), what: "Σετ εποχής κορίτσι 2–3 ετών (5 κομμάτια)", total: 38, newPrice: 120, status: "Παραδόθηκε" },
-    { date: ago(2), what: "Καθισματάκι Cybex Solution", total: 95, newPrice: 210, status: "Έρχεται, φτάνει αύριο" },
+    { date: ago(2), what: "Καθισματάκι αυτοκινήτου i-Size", total: 95, newPrice: 210, status: "Έρχεται, φτάνει αύριο" },
   ],
 };
 

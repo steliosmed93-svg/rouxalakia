@@ -88,6 +88,7 @@ ol.steps p{margin:0;color:var(--soft)}
 .timeline .when{font-family:Mynerve,cursive;color:var(--orange);font-size:1.25rem}
 .timeline p{margin:0;color:var(--soft)}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.choices.two{grid-template-columns:1fr 1fr}
 .choice{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:18px}
 .choice p{margin:0;color:var(--soft);font-size:.95rem}
 .note{background:var(--note);padding:14px 18px;border-radius:4px;transform:rotate(.4deg);margin-top:20px;font-size:.95rem}
@@ -132,7 +133,7 @@ th{font-weight:600;color:var(--soft);font-size:.85rem}
 
 @media (max-width:820px){
   .hero .wrap,.split{grid-template-columns:1fr}
-  .choices{grid-template-columns:1fr}
+  .choices,.choices.two{grid-template-columns:1fr}
   .menu{gap:14px;font-size:.9rem}
   .letter{transform:none;padding:22px}
 }

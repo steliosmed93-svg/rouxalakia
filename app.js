@@ -1,7 +1,15 @@
 // Ρουχαλάκια: κοινός κώδικας για είσοδο και λογαριασμό.
 // Βάλε εδώ τα στοιχεία από το Firebase (Project settings > Your apps > Config).
-// Όσο είναι null, το site δείχνει μόνο «δείγμα» λογαριασμού, χωρίς πραγματική σύνδεση.
-export const FIREBASE_CONFIG = null;
+// Αν το κάνεις null, το site δείχνει μόνο «δείγμα» λογαριασμού, χωρίς πραγματική σύνδεση.
+// (Αυτά τα στοιχεία είναι φτιαγμένα για να φαίνονται δημόσια. Την ασφάλεια την κάνουν οι κανόνες στο firestore.rules.)
+export const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDHieidc5LkwNpK_WB3VaLWpJIhilanWfE",
+  authDomain: "rouxalakia.firebaseapp.com",
+  projectId: "rouxalakia",
+  storageBucket: "rouxalakia.firebasestorage.app",
+  messagingSenderId: "566703371637",
+  appId: "1:566703371637:web:1715c21a375496b2b14f3c",
+};
 
 const V = "11.10.0";
 let fb = null;
