@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Είσοδος · Ρουχαλάκια</title>
+<meta name="description" content="Ρουχαλάκια: μεταχειρισμένα επώνυμα παιδικά ρούχα και βρεφικά είδη, ελεγμένα ένα ένα. Αποστολή σε όλη την Ελλάδα.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,600;7..72,700&family=Mynerve&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Ρουχαλάκια<b>.</b></a>
+    <nav class="menu">
+      <a href="index.html#katastima">Κατάστημα</a>
+      <a href="index.html#pos">Πώς δουλεύει</a>
+      <a href="index.html#an-den-poulithei">Αν δεν πουληθεί</a>
+      <a href="index.html#erotiseis">Ερωτήσεις</a>
+      <a class="login" href="syndesi.html">Είσοδος</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap" style="max-width:520px">
+    <div class="doors">
+      <a id="d-poulitis" href="?rolos=poulitis">Δίνω ρούχα</a>
+      <a id="d-agorastis" href="?rolos=agorastis">Αγοράζω</a>
+    </div>
+    <div id="preview" class="banner hidden">Οι λογαριασμοί ανοίγουν σύντομα. Μέχρι τότε, δες ένα <a id="demo" href="#">δείγμα του λογαριασμού</a>.</div>
+    <div class="panel">
+      <span class="kicker" id="who"></span>
+      <h2 id="title" style="font-size:1.6rem"></h2>
+      <p id="why" style="color:var(--soft)"></p>
+      <button class="btn ghost" id="google" type="button" style="width:100%">Συνέχεια με Google</button>
+      <p class="or">ή με email</p>
+      <form class="f" id="form">
+        <div id="name-row" class="hidden"><label for="name">Το όνομά σου</label><input id="name" autocomplete="name"></div>
+        <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div><label for="pass">Κωδικός</label><input id="pass" type="password" autocomplete="current-password" minlength="6" required></div>
+        <p class="msg" id="msg"></p>
+        <button class="btn" id="go" type="submit"></button>
+      </form>
+      <p style="margin:16px 0 0;font-size:.95rem">
+        <a href="#" id="switch"></a><br>
+        <a href="#" id="forgot">Ξέχασα τον κωδικό μου</a>
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Ρουχαλάκια · Αθήνα · Στέλνουμε σε όλη την Ελλάδα</span>
+    <span>Γράψε μας: <a href="mailto:steliosmed93@gmail.com">steliosmed93@gmail.com</a> · Instagram @rouxalakia</span>
+  </div>
+</footer>
+<script type="module">
+import { firebase, param, saveRole, errText, $ } from "./app.js";
+const role = param("rolos") === "agorastis" ? "agorastis" : "poulitis";
+let mode = "login";
+const text = {
+  poulitis: { who: "για όσους δίνουν ρούχα", title: "Ο λογαριασμός σου ως γονιός που δίνει ρούχα",
+    why: "Εδώ βλέπεις τα ρούχα σου, τι πουλήθηκε και πόσα χρήματα παίρνεις. Ζητάς και παραλαβή σακούλας." },
+  agorastis: { who: "για όσους αγοράζουν", title: "Ο λογαριασμός σου ως αγοραστής",
+    why: "Εδώ βλέπεις τις παραγγελίες σου, κρατάς τα αγαπημένα σου και μαθαίνεις πρώτος τα νέα κομμάτια." },
+};
+function draw() {
+  $("#d-" + role).classList.add("on");
+  $("#who").textContent = text[role].who;
+  $("#title").textContent = text[role].title;
+  $("#why").textContent = text[role].why;
+  $("#name-row").classList.toggle("hidden", mode === "login");
+  $("#go").textContent = mode === "login" ? "Είσοδος" : "Φτιάξε λογαριασμό";
+  $("#switch").textContent = mode === "login" ? "Πρώτη φορά εδώ; Φτιάξε λογαριασμό" : "Έχω ήδη λογαριασμό";
+  $("#pass").autocomplete = mode === "login" ? "current-password" : "new-password";
+}
+draw();
+$("#switch").onclick = (e) => { e.preventDefault(); mode = mode === "login" ? "new" : "login"; $("#msg").textContent = ""; draw(); };
+
+const fb = await firebase();
+if (!fb) {
+  $("#preview").classList.remove("hidden");
+  $("#demo").href = "logariasmos.html?deigma=" + role;
+  document.querySelectorAll(".panel input, .panel button").forEach((el) => (el.disabled = true));
+  $("#go").style.opacity = $("#google").style.opacity = ".5";
+} else {
+  const { A, auth } = fb;
+  const done = async (user, name) => { await saveRole(fb, user, role, name); location.href = "logariasmos.html?os=" + role; };
+  $("#form").onsubmit = async (e) => {
+    e.preventDefault(); $("#msg").textContent = "";
+    const email = $("#email").value.trim(), pass = $("#pass").value, name = $("#name").value.trim();
+    try {
+      if (mode === "new") {
+        const c = await A.createUserWithEmailAndPassword(auth, email, pass);
+        if (name) await A.updateProfile(c.user, { displayName: name });
+        await done(c.user, name);
+      } else {
+        const c = await A.signInWithEmailAndPassword(auth, email, pass);
+        await done(c.user);
+      }
+    } catch (err) { $("#msg").textContent = errText(err); }
+  };
+  $("#google").onclick = async () => {
+    try { const c = await A.signInWithPopup(auth, new A.GoogleAuthProvider()); await done(c.user); }
+    catch (err) { $("#msg").textContent = errText(err); }
+  };
+  $("#forgot").onclick = async (e) => {
+    e.preventDefault();
+    const email = $("#email").value.trim();
+    if (!email) { $("#msg").textContent = "Γράψε πρώτα το email σου."; return; }
+    try { await A.sendPasswordResetEmail(auth, email); $("#msg").textContent = "Σου στείλαμε email για νέο κωδικό."; }
+    catch (err) { $("#msg").textContent = errText(err); }
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ο λογαριασμός μου · Ρουχαλάκια</title>
+<meta name="description" content="Ρουχαλάκια: μεταχειρισμένα επώνυμα παιδικά ρούχα και βρεφικά είδη, ελεγμένα ένα ένα. Αποστολή σε όλη την Ελλάδα.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,600;7..72,700&family=Mynerve&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Ρουχαλάκια<b>.</b></a>
+    <nav class="menu">
+      <a href="index.html#katastima">Κατάστημα</a>
+      <a href="index.html#pos">Πώς δουλεύει</a>
+      <a href="index.html#an-den-poulithei">Αν δεν πουληθεί</a>
+      <a href="index.html#erotiseis">Ερωτήσεις</a>
+      <a class="login" href="syndesi.html">Είσοδος</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <div id="preview" class="banner hidden">Αυτό είναι <b>δείγμα</b> με φανταστικά ρούχα, για να δεις πώς θα είναι ο λογαριασμός. <a id="other" href="#"></a></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <div><span class="kicker" id="who"></span><h1 id="hello" style="font-size:2rem"></h1></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost small hidden" id="swap" href="#"></a><button class="btn ghost small" id="out" type="button">Έξοδος</button></div>
+    </div>
+
+    <!-- Όσοι δίνουν ρούχα -->
+    <div id="seller" class="hidden">
+      <div class="stats">
+        <div><strong id="s-live">0</strong><span>στο κατάστημα</span></div>
+        <div><strong id="s-sold">0</strong><span>πουλήθηκαν</span></div>
+        <div><strong id="s-money">0 €</strong><span>τα χρήματά σου</span></div>
+      </div>
+      <div id="decide" class="note hidden" style="margin-bottom:22px"></div>
+      <h2 style="font-size:1.4rem">Τα ρούχα σου</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Κομμάτι</th><th>Ανέβηκε</th><th>Τιμή</th><th>Σου μένουν</th><th>Πού βρίσκεται</th></tr></thead>
+        <tbody id="items"></tbody>
+      </table></div>
+      <p style="color:var(--soft);font-size:.92rem;margin-top:10px">Τι γίνεται αν κάτι δεν πουληθεί: <a href="index.html#an-den-poulithei">δες εδώ</a>.</p>
+      <div class="split" style="margin-top:34px">
+        <div class="panel">
+          <h2 style="font-size:1.3rem">Έχεις νέα σακούλα;</h2>
+          <form class="f" id="pickup">
+            <div><label for="addr">Διεύθυνση παραλαβής</label><input id="addr" required></div>
+            <div><label for="phone">Τηλέφωνο</label><input id="phone" type="tel" required></div>
+            <div><label for="day">Ποια μέρα σε βολεύει;</label><input id="day" type="date" required></div>
+            <p class="msg" id="pmsg"></p>
+            <button class="btn" type="submit">Ζήτα παραλαβή</button>
+          </form>
+        </div>
+        <div>
+          <h3>Πριν στείλεις</h3>
+          <p style="color:var(--soft)">Μόνο πλυμένα ρούχα, χωρίς λεκέδες και τρύπες. Τα καρότσια καθαρά και με όλα τους τα κομμάτια. Γράψε σε ένα χαρτάκι μέσα στη σακούλα το όνομά σου.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Όσοι αγοράζουν -->
+    <div id="buyer" class="hidden">
+      <div class="stats">
+        <div><strong id="b-orders">0</strong><span>παραγγελίες</span></div>
+        <div><strong id="b-saved">0 €</strong><span>γλίτωσες σε σχέση με καινούργια</span></div>
+      </div>
+      <h2 style="font-size:1.4rem">Οι παραγγελίες σου</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Ημερομηνία</th><th>Τι πήρες</th><th>Σύνολο</th><th>Πού βρίσκεται</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table></div>
+      <div class="panel" style="margin-top:30px;max-width:520px">
+        <h2 style="font-size:1.3rem">Πού να σου τα στέλνουμε;</h2>
+        <form class="f" id="addr-form">
+          <div><label for="baddr">Διεύθυνση</label><input id="baddr"></div>
+          <div><label for="bsize">Νούμερο του παιδιού (για να σου λέμε τα νέα)</label>
+            <select id="bsize"><option>0–6 μηνών</option><option>6–12 μηνών</option><option>1–2 ετών</option><option>2–4 ετών</option><option>4–8 ετών</option><option>8–12 ετών</option></select></div>
+          <p class="msg" id="amsg"></p>
+          <button class="btn" type="submit">Αποθήκευση</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Ρουχαλάκια · Αθήνα · Στέλνουμε σε όλη την Ελλάδα</span>
+    <span>Γράψε μας: <a href="mailto:steliosmed93@gmail.com">steliosmed93@gmail.com</a> · Instagram @rouxalakia</span>
+  </div>
+</footer>
+<script type="module">
+import { firebase, param, stage, euro, $ } from "./app.js";
+const day = 864e5, ago = (d) => new Date(Date.now() - d * day).toISOString();
+const fmt = (d) => new Date(d && d.toDate ? d.toDate() : d).toLocaleDateString("el-GR");
+const SAMPLE = {
+  name: "Μαρία",
+  items: [
+    { id: "1", title: "Φόρμα Petit Bateau, 12 μηνών", price: 18, share: 0.5, listedAt: ago(12), status: "listed" },
+    { id: "2", title: "Μπουφάν Zara Kids, 3 ετών", price: 22, share: 0.5, listedAt: ago(40), status: "sold" },
+    { id: "3", title: "Καρότσι Bugaboo Bee 6", price: 320, share: 0.7, listedAt: ago(25), status: "sold" },
+    { id: "4", title: "Φόρεμα Mayoral, 4 ετών", price: 16, share: 0.5, listedAt: ago(70), status: "listed" },
+    { id: "5", title: "Σετ 5 κορμάκια H&M, 6 μηνών", price: 14, share: 0.5, listedAt: ago(110), status: "listed" },
+    { id: "6", title: "Παπούτσια Geox, νο. 24", price: 15, share: 0.5, listedAt: ago(190), status: "listed" },
+    { id: "7", title: "Πιτζάμα Name It, 2 ετών", price: 9, share: 0.5, listedAt: ago(2), status: "checking" },
+  ],
+  orders: [
+    { date: ago(9), what: "Σετ εποχής κορίτσι 2–3 ετών (5 κομμάτια)", total: 38, newPrice: 120, status: "Παραδόθηκε" },
+    { date: ago(2), what: "Καθισματάκι Cybex Solution", total: 95, newPrice: 210, status: "Έρχεται, φτάνει αύριο" },
+  ],
+};
+
+const fb = await firebase();
+const demo = !fb || param("deigma");
+let role = param("deigma") || param("os") || "poulitis";
+let user = null, data = SAMPLE, roles = [role];
+
+if (!demo) {
+  user = await new Promise((r) => fb.A.onAuthStateChanged(fb.auth, r));
+  if (!user) { location.href = "syndesi.html"; throw 0; }
+  const { F, db } = fb;
+  const u = (await F.getDoc(F.doc(db, "users", user.uid))).data() || {};
+  roles = u.roles || ["poulitis"];
+  if (!roles.includes(role)) role = roles[0];
+  data = { name: u.name || user.displayName || "", items: [], orders: [], address: u.address, size: u.size };
+  if (role === "poulitis") {
+    const q = await F.getDocs(F.query(F.collection(db, "items"), F.where("ownerUid", "==", user.uid)));
+    data.items = q.docs.map((d) => ({ id: d.id, ...d.data(), listedAt: d.data().listedAt?.toDate?.() || d.data().listedAt }));
+  } else {
+    const q = await F.getDocs(F.query(F.collection(db, "orders"), F.where("buyerUid", "==", user.uid)));
+    data.orders = q.docs.map((d) => d.data());
+  }
+}
+
+const other = role === "poulitis" ? "agorastis" : "poulitis";
+$("#who").textContent = role === "poulitis" ? "ο λογαριασμός σου · δίνω ρούχα" : "ο λογαριασμός σου · αγοράζω";
+$("#hello").textContent = "Γεια σου" + (data.name ? ", " + data.name : "") + "!";
+if (demo) {
+  $("#preview").classList.remove("hidden");
+  $("#other").href = "?deigma=" + other;
+  $("#other").textContent = other === "agorastis" ? "Δες και τον λογαριασμό αγοραστή" : "Δες και τον λογαριασμό όσων δίνουν ρούχα";
+  $("#out").onclick = () => (location.href = "index.html");
+} else {
+  $("#out").onclick = async () => { await fb.A.signOut(fb.auth); location.href = "index.html"; };
+  const sw = $("#swap");
+  sw.classList.remove("hidden");
+  sw.textContent = roles.includes(other) ? (other === "agorastis" ? "Πήγαινε στις αγορές μου" : "Πήγαινε στα ρούχα μου") : (other === "agorastis" ? "Θέλω και να αγοράζω" : "Θέλω και να δίνω ρούχα");
+  sw.href = roles.includes(other) ? "?os=" + other : "syndesi.html?rolos=" + other;
+}
+
+if (role === "poulitis") {
+  $("#seller").classList.remove("hidden");
+  let live = 0, sold = 0, money = 0, waiting = [];
+  const rows = data.items.map((it) => {
+    const s = stage(it);
+    const price = Math.round(it.price * s.factor);
+    const mine = it.price * s.factor * (it.share || 0.5);
+    if (it.status === "sold") { sold++; money += mine; } else if (s.factor) live++;
+    if (s.decide) waiting.push(it);
+    const pr = s.factor && s.factor < 1 ? `<s style="color:var(--soft)">${it.price}</s> ${price} €` : s.factor ? `${it.price} €` : "–";
+    return `<tr><td>${it.title}</td><td>${fmt(it.listedAt)}</td><td>${pr}</td><td>${s.factor ? euro(mine) : "–"}</td><td><span class="pill ${s.cls}">${s.label}</span></td></tr>`;
+  });
+  $("#items").innerHTML = rows.join("") || `<tr><td colspan="5">Δεν έχεις στείλει ρούχα ακόμα. Ζήτα παραλαβή από κάτω.</td></tr>`;
+  $("#s-live").textContent = live; $("#s-sold").textContent = sold; $("#s-money").textContent = euro(money);
+  if (waiting.length) {
+    const box = $("#decide");
+    box.classList.remove("hidden");
+    box.innerHTML = waiting.map((it) => `<p style="margin:0 0 8px"><b>${it.title}</b> είναι 6 μήνες στο κατάστημα. Τι θέλεις να γίνει;</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" data-id="${it.id}">
+      <button class="btn ghost small" data-d="back">Πίσω σε εμένα</button>
+      <button class="btn ghost small" data-d="credit">Πίστωση 1 €</button>
+      <button class="btn ghost small" data-d="donate">Δωρεά</button></div>`).join("") +
+      `<p style="margin:0;font-size:.9rem;color:var(--soft)">Αν δεν διαλέξεις μέσα σε 30 μέρες, πάει για δωρεά.</p>`;
+    box.onclick = async (e) => {
+      const d = e.target.dataset.d; if (!d) return;
+      const id = e.target.parentElement.dataset.id;
+      if (!demo) await fb.F.updateDoc(fb.F.doc(fb.db, "items", id), { decision: d });
+      e.target.parentElement.outerHTML = `<p style="margin:0 0 10px">Ευχαριστούμε! Το σημειώσαμε.</p>`;
+    };
+  }
+  $("#pickup").onsubmit = async (e) => {
+    e.preventDefault();
+    if (!demo) await fb.F.addDoc(fb.F.collection(fb.db, "pickups"), { uid: user.uid, address: $("#addr").value, phone: $("#phone").value, day: $("#day").value, created: fb.F.serverTimestamp() });
+    $("#pmsg").textContent = demo ? "Στο δείγμα δεν στέλνεται τίποτα. Στον κανονικό λογαριασμό, εδώ θα σου λέγαμε ότι έρχεται ο courier." : "Το πήραμε! Θα σε πάρουμε τηλέφωνο για να κλείσουμε την ώρα.";
+    e.target.reset();
+  };
+} else {
+  $("#buyer").classList.remove("hidden");
+  $("#orders").innerHTML = data.orders.map((o) => `<tr><td>${fmt(o.date)}</td><td>${o.what}</td><td>${euro(o.total)}</td><td><span class="pill ${o.status === "Παραδόθηκε" ? "sold" : "wait"}">${o.status}</span></td></tr>`).join("")
+    || `<tr><td colspan="4">Δεν έχεις παραγγελίες ακόμα.</td></tr>`;
+  $("#b-orders").textContent = data.orders.length;
+  $("#b-saved").textContent = euro(data.orders.reduce((a, o) => a + ((o.newPrice || o.total) - o.total), 0));
+  if (data.address) $("#baddr").value = data.address;
+  if (data.size) $("#bsize").value = data.size;
+  $("#addr-form").onsubmit = async (e) => {
+    e.preventDefault();
+    if (!demo) await fb.F.setDoc(fb.F.doc(fb.db, "users", user.uid), { address: $("#baddr").value, size: $("#bsize").value }, { merge: true });
+    $("#amsg").textContent = demo ? "Στο δείγμα δεν αποθηκεύεται τίποτα." : "Αποθηκεύτηκε.";
+  };
+}
+</script>
+</body>
+</html>

@@ -4,219 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ρουχαλάκια</title>
-<meta name="description" content="Ρουχαλάκια: μεταχειρισμένα επώνυμα παιδικά ρούχα και βρεφικά είδη, ελεγμένα και σαν καινούργια. Αποστολή σε όλη την Ελλάδα.">
+<meta name="description" content="Ρουχαλάκια: μεταχειρισμένα επώνυμα παιδικά ρούχα και βρεφικά είδη, ελεγμένα ένα ένα. Αποστολή σε όλη την Ελλάδα.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#fffaf4; --card:#ffffff; --ink:#3a2a1f; --muted:#7a6656;
-  --pink:#ffb27a; --pink-soft:#ffe3cc; --mint:#ffcf99; --mint-soft:#fff0e0;
-  --sun:#ffd88a; --sun-soft:#ffe9c7; --accent:#e8661c; --line:#f3e3d3;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#211a15; --card:#2d241d; --ink:#f8efe7; --muted:#c7b4a5;
-    --pink-soft:#4a2f1c; --mint-soft:#2e2219; --sun-soft:#3b2d1a; --accent:#ff8c42; --line:#43362b;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#211a15; --card:#2d241d; --ink:#f8efe7; --muted:#c7b4a5;
-  --pink-soft:#4a2f1c; --mint-soft:#2e2219; --sun-soft:#3b2d1a; --accent:#ff8c42; --line:#43362b;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6}
-h1,h2,h3,.logo{font-family:Comfortaa,Manrope,sans-serif;line-height:1.25;margin:0 0 .5em}
-a{color:var(--accent)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
-.logo{font-size:1.5rem;font-weight:700;color:var(--accent);text-decoration:none;margin:0}
-.logo span{font-size:1.2rem}
-nav.links{display:flex;gap:18px;flex-wrap:wrap}
-nav.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-nav.links a:hover{color:var(--accent)}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;font-size:1rem}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.hero{padding:64px 0 48px}
-.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem)}
-.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.bubble{background:var(--pink-soft);border-radius:40% 60% 55% 45%/50% 45% 55% 50%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(4rem,14vw,9rem);position:relative}
-.bubble small{position:absolute;font-size:2.4rem}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600}
-section{padding:56px 0}
-section.tint{background:var(--mint-soft)}
-section.tint2{background:var(--sun-soft)}
-.center{text-align:center}
-.sub{color:var(--muted);max-width:40em;margin:0 auto 32px}
-.grid{display:grid;gap:18px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-.g5{grid-template-columns:repeat(5,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.card .ico{font-size:2.4rem;line-height:1;margin-bottom:10px}
-.card h3{font-size:1.15rem}
-.card p{margin:0;color:var(--muted)}
-.cat{text-align:center;text-decoration:none;color:var(--ink);transition:transform .15s}
-.cat:hover{transform:translateY(-4px)}
-.cat .ico{font-size:3rem}
-.soon{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:800;color:var(--accent);background:var(--pink-soft);padding:3px 10px;border-radius:999px}
-.step{position:relative;padding-top:34px}
-.step .n{position:absolute;top:-18px;left:24px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
-.big{font-family:Comfortaa,sans-serif;font-size:2.6rem;font-weight:700;color:var(--accent);margin:0}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px}
-summary{font-weight:800;cursor:pointer}
-details p{color:var(--muted);margin:.6em 0 0}
-form{display:grid;gap:12px;max-width:560px;margin:0 auto}
-input,textarea,select{font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:860px){
-  .hero-grid,.split{grid-template-columns:1fr}
-  .bubble{max-width:280px;margin:0 auto}
-  .g3,.g4{grid-template-columns:1fr 1fr}
-  .g5{grid-template-columns:1fr 1fr}
-  nav.links{display:none}
-}
-@media (max-width:520px){
-  .g3,.g4{grid-template-columns:1fr}
-  #poulise .g5{grid-template-columns:1fr}
-  .card{min-width:0;overflow-wrap:anywhere}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Literata:opsz,wght@7..72,600;7..72,700&family=Mynerve&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#">Ρουχαλάκια <span>🧸</span></a>
-    <nav class="links">
-      <a href="#katastima">Κατάστημα</a>
-      <a href="#poulise">Πούλησε τα δικά σου</a>
-      <a href="#giati">Γιατί εμάς</a>
-      <a href="#erotiseis">Ερωτήσεις</a>
-      <a href="#epikoinonia">Επικοινωνία</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Ρουχαλάκια<b>.</b></a>
+    <nav class="menu">
+      <a href="index.html#katastima">Κατάστημα</a>
+      <a href="index.html#pos">Πώς δουλεύει</a>
+      <a href="index.html#an-den-poulithei">Αν δεν πουληθεί</a>
+      <a href="index.html#erotiseis">Ερωτήσεις</a>
+      <a class="login" href="syndesi.html">Είσοδος</a>
     </nav>
   </div>
 </header>
-
 <main>
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div>
-      <h1>Επώνυμα παιδικά ρούχα, σαν καινούργια, στη μισή τιμή.</h1>
-      <p class="lead">Τα παιδιά μεγαλώνουν γρήγορα. Τα ρούχα τους μένουν σαν καινούργια. Εμείς τα ελέγχουμε ένα ένα και τα στέλνουμε σε όλη την Ελλάδα.</p>
-      <div class="cta">
-        <a class="btn" href="#katastima">Δες τα προϊόντα</a>
-        <a class="btn alt" href="#poulise">Πούλησε τα δικά σου</a>
-      </div>
-      <div class="badges">
-        <span class="badge">✔ Ελεγμένα ένα ένα</span>
-        <span class="badge">🚚 Αποστολή σε 1–2 μέρες</span>
-        <span class="badge">♻️ Καλό για τον πλανήτη</span>
+      <span class="kicker">από γονιό σε γονιό</span>
+      <h1>Ρουχαλάκια που <span class="under">φορέθηκαν λίγο</span> και έχουν ακόμα πολλά να δώσουν.</h1>
+      <p class="lead">Επώνυμα παιδικά ρούχα, καροτσάκια και καθισματάκια, ελεγμένα ένα ένα από εμάς. Σε τιμή που δεν σε πονάει, με αποστολή σε όλη την Ελλάδα.</p>
+      <div class="actions">
+        <a class="btn" href="#katastima">Δες τι έχουμε</a>
+        <a class="btn ghost" href="#pos">Έχω ρούχα να δώσω</a>
       </div>
     </div>
-    <div class="bubble" aria-hidden="true">👕<small style="top:12%;left:10%">🧦</small><small style="bottom:14%;right:12%">👶</small><small style="top:16%;right:14%">⭐</small></div>
+    <svg class="line-art" viewBox="0 0 520 300" role="img" aria-label="Σκοινί με παιδικά ρουχαλάκια απλωμένα">
+      <path class="stroke" d="M8 42 Q262 94 512 40"/>
+      <path class="stroke" d="M8 30 L8 60 M512 28 L512 58" />
+      <!-- body μωρού -->
+      <g transform="translate(100 56) rotate(4)">
+        <path class="cloth" fill="var(--orange-2)" d="M-28 0 L-11 -1 Q0 9 11 -1 L28 0 L41 21 L27 30 L22 22 L22 61 Q13 75 5 75 L-5 75 Q-13 75 -22 61 L-22 22 L-27 30 L-41 21 Z"/>
+        <path class="stroke" d="M-6 72 Q0 64 6 72" />
+        <rect x="-5" y="-9" width="10" height="16" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+      </g>
+      <!-- φορεματάκι -->
+      <g transform="translate(205 64) rotate(-3)">
+        <path class="cloth" fill="var(--sage)" d="M-13 0 L13 0 L15 20 Q30 50 36 78 L-36 80 Q-29 50 -15 20 Z"/>
+        <path class="stroke" d="M-15 22 Q0 28 15 22" />
+        <circle cx="0" cy="44" r="2.5" fill="var(--ink)"/><circle cx="-12" cy="60" r="2.5" fill="var(--ink)"/><circle cx="13" cy="62" r="2.5" fill="var(--ink)"/>
+        <rect x="-5" y="-9" width="10" height="16" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+      </g>
+      <!-- κάλτσα -->
+      <g transform="translate(290 66) rotate(6)">
+        <path class="cloth" fill="var(--mustard)" d="M-9 0 L10 0 L10 40 Q25 44 26 57 Q24 68 11 65 L-9 56 Z"/>
+        <path class="stroke" d="M-9 9 L10 9" />
+        <rect x="-5" y="-9" width="10" height="16" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+      </g>
+      <!-- μπλουζάκι -->
+      <g transform="translate(400 56) rotate(-5)">
+        <path class="cloth" fill="var(--orange)" d="M-20 0 Q0 11 20 0 L41 13 L33 30 L23 24 L23 66 L-23 66 L-23 24 L-33 30 L-41 13 Z"/>
+        <path class="stroke" d="M-8 38 L8 38 M0 30 L0 46" stroke="#fff"/>
+        <rect x="-5" y="-9" width="10" height="16" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+      </g>
+      <text x="250" y="250" text-anchor="middle" font-family="Mynerve, cursive" font-size="22" fill="var(--soft)">πλυμένα, ελεγμένα, έτοιμα</text>
+      <path class="stroke" d="M150 262 Q250 274 352 258" stroke="var(--orange)"/>
+    </svg>
   </div>
 </section>
 
-<section id="katastima" class="tint">
-  <div class="wrap center">
-    <h2>Τι θα βρεις</h2>
-    <p class="sub">Το κατάστημα ανοίγει σύντομα. Γράψου στη λίστα και θα σου στείλουμε πρώτη εσένα τα νέα κομμάτια.</p>
-    <div class="grid g5">
-      <a class="card cat" href="#epikoinonia"><div class="ico">🍼</div><h3>Μωρό 0–2</h3><span class="soon">Σύντομα</span></a>
-      <a class="card cat" href="#epikoinonia"><div class="ico">👗</div><h3>Κορίτσι 2–12</h3><span class="soon">Σύντομα</span></a>
-      <a class="card cat" href="#epikoinonia"><div class="ico">👖</div><h3>Αγόρι 2–12</h3><span class="soon">Σύντομα</span></a>
-      <a class="card cat" href="#epikoinonia"><div class="ico">🛒</div><h3>Καρότσια & καθισματάκια</h3><span class="soon">Σύντομα</span></a>
-      <a class="card cat" href="#epikoinonia"><div class="ico">🎁</div><h3>Έτοιμα σετ εποχής</h3><span class="soon">Σύντομα</span></a>
+<section class="band">
+  <div class="wrap">
+    <div class="letter">
+      <span class="kicker">ένα μικρό σημείωμα</span>
+      <p>Όταν έχεις παιδί, το ξέρεις: ένα φορμάκι το φοράει τρεις μήνες και μετά δεν του κάνει. Η ντουλάπα γεμίζει με ρούχα σαν καινούργια, και κανείς δεν έχει χρόνο να τα φωτογραφίσει, να τα ανεβάσει και να απαντά σε μηνύματα.</p>
+      <p>Γι' αυτό φτιάξαμε τα Ρουχαλάκια. Μας τα στέλνεις, τα κοιτάμε ένα ένα, και τα βρίσκουν άλλα παιδιά. Εσύ παίρνεις χρήματα και η ντουλάπα αδειάζει.</p>
+      <p class="sign">με αγάπη, η ομάδα των Ρουχαλακίων</p>
     </div>
   </div>
 </section>
 
-<section id="poulise">
-  <div class="wrap center">
-    <h2>Έχεις ρούχα που δεν χωράνε πια;</h2>
-    <p class="sub">Μην τα αφήνεις στη ντουλάπα. Στείλ' τα σε εμάς. Εμείς κάνουμε όλη τη δουλειά και εσύ παίρνεις χρήματα.</p>
-    <div class="grid g5" style="margin-top:40px;text-align:left">
-      <div class="card step"><div class="n">1</div><div class="ico">🛍️</div><h3>Γέμισε μια σακούλα</h3><p>Ο courier την παίρνει από το σπίτι σου.</p></div>
-      <div class="card step"><div class="n">2</div><div class="ico">🔍</div><h3>Ελέγχουμε</h3><p>Κρατάμε ό,τι είναι καθαρό, σωστό και επώνυμο.</p></div>
-      <div class="card step"><div class="n">3</div><div class="ico">📸</div><h3>Φωτογραφίζουμε</h3><p>Ωραίες φωτογραφίες, σωστή τιμή, και ανεβαίνει online.</p></div>
-      <div class="card step"><div class="n">4</div><div class="ico">📦</div><h3>Πουλάμε</h3><p>Το στέλνουμε στον νέο του μικρό ιδιοκτήτη.</p></div>
-      <div class="card step"><div class="n">5</div><div class="ico">💶</div><h3>Πληρώνεσαι</h3><p>Το μερίδιό σου πάει κατευθείαν στον λογαριασμό σου.</p></div>
-    </div>
-    <div class="split" style="margin-top:36px">
-      <div class="card"><p class="big">50%</p><h3>για τα ρούχα</h3><p>Από κάθε πώληση, τα μισά είναι δικά σου.</p></div>
-      <div class="card"><p class="big">70%</p><h3>για καρότσια & καθισματάκια</h3><p>Για τα μεγάλα είδη, κρατάς τα περισσότερα.</p></div>
-    </div>
-    <div class="cta" style="justify-content:center"><a class="btn" href="#epikoinonia">Θέλω να στείλω ρούχα</a></div>
-  </div>
-</section>
-
-<section id="giati" class="tint2">
-  <div class="wrap center">
-    <h2>Γιατί Ρουχαλάκια;</h2>
-    <p class="sub">Όχι σαν τις αγγελίες. Εδώ ξέρεις τι παίρνεις.</p>
-    <div class="grid g4" style="text-align:left">
-      <div class="card"><div class="ico">✅</div><h3>Ελεγμένα</h3><p>Κάθε κομμάτι το κοιτάμε με το χέρι. Χωρίς λεκέδες, χωρίς τρύπες.</p></div>
-      <div class="card"><div class="ico">🏷️</div><h3>Μόνο επώνυμα</h3><p>Ποιοτικά ρούχα που αντέχουν και δεύτερο παιδί.</p></div>
-      <div class="card"><div class="ico">⏱️</div><h3>Χωρίς κόπο</h3><p>Δεν χρειάζεται να ανεβάζεις αγγελίες και να απαντάς σε μηνύματα.</p></div>
-      <div class="card"><div class="ico">🌱</div><h3>Λιγότερα σκουπίδια</h3><p>Ένα ρούχο που ξαναφοριέται είναι ένα ρούχο λιγότερο στα σκουπίδια.</p></div>
+<section id="katastima">
+  <div class="wrap">
+    <span class="kicker">το κατάστημα</span>
+    <h2>Τι θα βρεις στα ράφια μας</h2>
+    <p style="color:var(--soft);max-width:36em">Ανοίγουμε σύντομα. Αν θέλεις να μάθεις πρώτος τα νέα κομμάτια, <a href="syndesi.html?rolos=agorastis">φτιάξε λογαριασμό αγοραστή</a>.</p>
+    <div class="shelves">
+      <a class="shelf" href="syndesi.html?rolos=agorastis"><h3>Για μωρά</h3><small>0 έως 24 μηνών · φορμάκια, κορμάκια, πιτζάμες</small></a>
+      <a class="shelf" href="syndesi.html?rolos=agorastis"><h3>Για κορίτσια</h3><small>2 έως 12 ετών · φορέματα, μπουφάν, παπούτσια</small></a>
+      <a class="shelf" href="syndesi.html?rolos=agorastis"><h3>Για αγόρια</h3><small>2 έως 12 ετών · παντελόνια, φούτερ, μπουφάν</small></a>
+      <a class="shelf" href="syndesi.html?rolos=agorastis"><h3>Καρότσια & καθισματάκια</h3><small>ελεγμένα για φθορές και ασφάλεια</small></a>
+      <a class="shelf" href="syndesi.html?rolos=agorastis"><h3>Σετ εποχής</h3><small>5 κομμάτια στο ίδιο νούμερο, σε καλύτερη τιμή</small></a>
+      <a class="shelf" href="syndesi.html?rolos=agorastis"><h3>Ευκαιρίες</h3><small>κομμάτια με έκπτωση <span class="tag">έως -40%</span></small></a>
     </div>
   </div>
 </section>
 
-<section id="erotiseis">
-  <div class="wrap" style="max-width:760px">
-    <h2 class="center">Συχνές ερωτήσεις</h2>
-    <details><summary>Πόσο καιρό παίρνει να πουληθούν τα ρούχα μου;</summary><p>Συνήθως λίγες εβδομάδες. Σε ενημερώνουμε για κάθε πώληση.</p></details>
-    <details><summary>Τι γίνεται με όσα δεν δεχτείτε;</summary><p>Σου τα επιστρέφουμε ή, αν θέλεις, τα δίνουμε για φιλανθρωπία.</p></details>
-    <details><summary>Πόσο κάνει η αποστολή;</summary><p>Στέλνουμε σε όλη την Ελλάδα σε 1 με 2 εργάσιμες. Το κόστος φαίνεται στο καλάθι πριν πληρώσεις.</p></details>
-    <details><summary>Μπορώ να επιστρέψω κάτι;</summary><p>Ναι, μέσα σε 14 μέρες, αν το προϊόν δεν είναι όπως στη φωτογραφία.</p></details>
-    <details><summary>Τα ρούχα είναι καθαρά;</summary><p>Ναι. Δεχόμαστε μόνο πλυμένα ρούχα και τα ελέγχουμε ένα ένα πριν τα ανεβάσουμε.</p></details>
+<section id="pos" class="band">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">για όσους δίνουν ρούχα</span>
+      <h2>Άδειασε τη ντουλάπα χωρίς κόπο</h2>
+      <ol class="steps">
+        <li><div><h3>Φτιάχνεις λογαριασμό</h3><p>Δύο λεπτά. Εκεί θα βλέπεις τα ρούχα σου και τα χρήματά σου.</p></div></li>
+        <li><div><h3>Γεμίζεις μια σακούλα</h3><p>Μόνο πλυμένα ρούχα, χωρίς λεκέδες. Ο courier έρχεται στο σπίτι σου.</p></div></li>
+        <li><div><h3>Εμείς κάνουμε τα υπόλοιπα</h3><p>Έλεγχος, φωτογραφίες, τιμή, πώληση, αποστολή.</p></div></li>
+        <li><div><h3>Πληρώνεσαι</h3><p>Κάθε μήνα, στον λογαριασμό της τράπεζάς σου.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <p style="margin-top:46px">Από κάθε πώληση, κρατάς:</p>
+      <div class="share">
+        <div><strong>50%</strong>για τα ρούχα</div>
+        <div><strong>70%</strong>για καρότσια και<br>καθισματάκια</div>
+      </div>
+      <p style="margin-top:26px;color:var(--soft)">Τα μεγάλα είδη έχουν περισσότερη αξία, γι' αυτό σου μένουν περισσότερα.</p>
+      <a class="btn" href="syndesi.html?rolos=poulitis">Θέλω να δώσω ρούχα</a>
+    </div>
   </div>
 </section>
 
-<section id="epikoinonia" class="tint">
-  <div class="wrap center">
-    <h2>Μίλα μαζί μας</h2>
-    <p class="sub">Θέλεις να στείλεις ρούχα ή να μάθεις πρώτη τα νέα; Γράψε μας.</p>
-    <form id="contact">
-      <input name="name" placeholder="Το όνομά σου" required>
-      <input name="email" type="email" placeholder="Το email σου" required>
-      <select name="topic">
-        <option>Θέλω να στείλω ρούχα / είδη</option>
-        <option>Θέλω να μάθω πρώτη τα νέα κομμάτια</option>
-        <option>Άλλη ερώτηση</option>
-      </select>
-      <textarea name="msg" rows="4" placeholder="Το μήνυμά σου"></textarea>
-      <button class="btn" type="submit">Αποστολή</button>
-    </form>
+<section id="an-den-poulithei">
+  <div class="wrap narrow">
+    <span class="kicker">με ειλικρίνεια</span>
+    <h2>Κι αν κάποιο ρούχο δεν πουληθεί;</h2>
+    <p style="color:var(--soft)">Συμβαίνει. Δεν μένει όμως ξεχασμένο σε μια αποθήκη. Να τι γίνεται, βήμα βήμα:</p>
+    <div class="timeline">
+      <div class="t"><span class="when">Μήνες 1 και 2</span><p>Το κομμάτι πουλιέται στην κανονική του τιμή.</p></div>
+      <div class="t"><span class="when">Μήνας 3</span><p>Η τιμή πέφτει 20%. Σε ενημερώνουμε στον λογαριασμό σου.</p></div>
+      <div class="t"><span class="when">Μήνας 4</span><p>Η τιμή πέφτει 40% και μπαίνει στις «Ευκαιρίες» ή σε ένα σετ.</p></div>
+      <div class="t"><span class="when">Μήνας 6</span><p>Αν ακόμα δεν πουλήθηκε, σε ρωτάμε τι θέλεις να γίνει. Διαλέγεις ένα από τα τρία:</p></div>
+    </div>
+    <div class="choices">
+      <div class="choice"><h3>Πίσω σε εσένα</h3><p>Σου το στέλνουμε στο σπίτι. Πληρώνεις μόνο το courier.</p></div>
+      <div class="choice"><h3>Πίστωση</h3><p>Παίρνεις 1 € για κάθε κομμάτι, για να ψωνίσεις από τα Ρουχαλάκια.</p></div>
+      <div class="choice"><h3>Δωρεά</h3><p>Το δίνουμε σε σύλλογο που βοηθά οικογένειες. Σου στέλνουμε φωτογραφία.</p></div>
+    </div>
+    <p class="note">Αν δεν μας απαντήσεις μέσα σε 30 μέρες, το κομμάτι πάει για δωρεά. Ό,τι δεν κάνει ούτε για δωρεά (π.χ. φθαρμένο ύφασμα) πάει για ανακύκλωση ή γίνεται κάτι καινούργιο, όπως κουβερτάκια patchwork.</p>
+  </div>
+</section>
+
+<section id="erotiseis" class="band">
+  <div class="wrap narrow">
+    <span class="kicker">ρωτάτε συχνά</span>
+    <h2>Ερωτήσεις</h2>
+    <details><summary>Τι ρούχα δέχεστε;</summary><p>Επώνυμα ή καλής ποιότητας ρούχα, πλυμένα, χωρίς λεκέδες και τρύπες. Καρότσια και καθισματάκια χωρίς σπασμένα κομμάτια.</p></details>
+    <details><summary>Πόσο καιρό παίρνει να πουληθούν;</summary><p>Τα περισσότερα πουλιούνται μέσα σε λίγες εβδομάδες. Τα βλέπεις όλα στον λογαριασμό σου.</p></details>
+    <details><summary>Τι γίνεται με όσα δεν δεχτείτε στον έλεγχο;</summary><p>Σου τα στέλνουμε πίσω ή, αν θέλεις, τα δίνουμε για δωρεά.</p></details>
+    <details><summary>Πόσο κάνει η αποστολή;</summary><p>Στέλνουμε σε όλη την Ελλάδα σε 1 με 2 εργάσιμες. Το κόστος το βλέπεις πριν πληρώσεις.</p></details>
+    <details><summary>Μπορώ να επιστρέψω κάτι;</summary><p>Ναι, μέσα σε 14 μέρες.</p></details>
+    <details><summary>Χρειάζομαι λογαριασμό για να αγοράσω;</summary><p>Ναι, έναν απλό λογαριασμό αγοραστή. Έτσι βλέπεις τις παραγγελίες σου και κρατάς τα αγαπημένα σου.</p></details>
   </div>
 </section>
 </main>
-
 <footer>
-  <div class="wrap foot">
-    <span>© 2026 Ρουχαλάκια · Μεταχειρισμένα επώνυμα παιδικά, σε όλη την Ελλάδα</span>
-    <span>Instagram: @rouxalakia</span>
+  <div class="wrap">
+    <span>Ρουχαλάκια · Αθήνα · Στέλνουμε σε όλη την Ελλάδα</span>
+    <span>Γράψε μας: <a href="mailto:steliosmed93@gmail.com">steliosmed93@gmail.com</a> · Instagram @rouxalakia</span>
   </div>
 </footer>
-
-<script>
-// Η φόρμα ανοίγει το email του επισκέπτη, έτοιμο προς αποστολή.
-const SHOP_EMAIL = "steliosmed93@gmail.com";
-document.getElementById('contact').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const body = `Όνομα: ${f.get('name')}\nEmail: ${f.get('email')}\n\n${f.get('msg')}`;
-  location.href = `mailto:${SHOP_EMAIL}?subject=${encodeURIComponent('Ρουχαλάκια: ' + f.get('topic'))}&body=${encodeURIComponent(body)}`;
-});
-</script>
 </body>
 </html>
